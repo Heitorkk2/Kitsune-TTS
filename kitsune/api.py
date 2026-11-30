@@ -161,7 +161,8 @@ class KitsuneSynthesizer:
             raise ValueError("Text must not be empty.")
         if not text.startswith(","):
             text = f", {text}"
-        if not text.endswith(","):
+        # Uma virgula sintetica depois da pontuacao final gera uma cauda sonora.
+        if not text.rstrip("\"'”’»)]}").endswith((",", ".", "?", "!", "…")):
             text = f"{text} ,"
         return text
 
